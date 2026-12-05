@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "brightscript",
+      "request": "launch",
+      "name": "BrightScript: brs-desktop (simulator)",
+      "host": "localhost",
+      "packagePort": 8081,
+      "remotePort": 8060,
+      "password": "rokudev",
+      "enableDebugProtocol": false,
+      "rootDir": "${workspaceFolder}",
+      "files": [
+        "manifest",
+        "source/**/*.brs",
+        "components/**/*.xml",
+        "components/**/*.brs",
+        "images/**/*.png",
+        "assets/**/*"
+      ]
+    }
+  ]
+}

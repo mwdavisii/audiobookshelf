@@ -173,7 +173,7 @@ Sub ReloadAll()
     m.initialFocusDone = false
     m.initialPending = 3
 
-    if m.shelvesGroup <> invalid then m.shelvesGroup.RemoveChildren()
+    if m.shelvesGroup <> invalid then m.shelvesGroup.RemoveChildrenIndex(m.shelvesGroup.GetChildCount(), 0)
     if m.continueSection <> invalid then m.continueSection.visible = false
     if m.continueRow <> invalid then m.continueRow.content = CreateObject("roSGNode", "ContentNode")
     if m.errorLabel <> invalid then m.errorLabel.visible = false

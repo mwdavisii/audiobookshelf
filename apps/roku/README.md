@@ -160,9 +160,10 @@ publishes `{ ok, code, body, json, error }`. Screens create a task, observe
 - Component scripts have isolated scopes. Every component XML must import the
   `pkg:/source/*.brs` helpers it uses (see `docs/INTERFACES.md` and
   `docs/COMPONENTS.md`).
-- There is no Roku emulator available in this environment. `bsc` validates
-  BrightScript syntax, SceneGraph XML, component references, and staging; a
-  physical device is required for runtime verification. See `docs/TESTING.md`.
+- The BrightScript Simulator (brs-desktop) runs on this Linux workstation and is
+  wired up in `.vscode/launch.json`; it covers screen flow and runtime errors
+  but is still beta for SceneGraph. Use it for fast iteration, then verify on a
+  physical device. See `docs/TESTING.md`.
 - Regenerate UI assets with `images/src/render.sh`. App icons/splash are
   generated from `assets/*.svg` (commands in `docs/DEVIATIONS.md` / below).
 
@@ -180,7 +181,8 @@ rsvg-convert -w 1920 -h 1080 splash.svg -o splash_fhd.png
 - `docs/COMPONENTS.md` — shared component fields, events, and usage.
 - `docs/INTERFACES.md` — foundation contract (globals, helpers, API usage).
 - `docs/DEVIATIONS.md` — intentional differences from the design spec.
-- `docs/TESTING.md` — build checks and an on-device test checklist.
+- `docs/TESTING.md` — build checks, simulator workflow, and an on-device test
+  checklist.
 
 ## License
 
