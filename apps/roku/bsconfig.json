@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/rokucommunity/brighterscript/master/bsconfig.schema.json",
+  "rootDir": ".",
+  "files": [
+    "manifest",
+    "source/**/*.brs",
+    "components/**/*.xml",
+    "components/**/*.brs",
+    "images/**/*.png",
+    "assets/**/*"
+  ],
+  "stagingDir": "out/.staging",
+  "createPackage": false,
+  "sourceMap": false,
+  "autoImportComponentScript": false,
+  "lintConfig": {
+    "rules": {}
+  }
+}

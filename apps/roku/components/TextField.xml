@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="TextField" extends="Group">
+    <interface>
+        <field id="value" type="string" value="" />
+        <field id="placeholder" type="string" value="" />
+        <field id="focused" type="boolean" value="false" />
+        <field id="secure" type="boolean" value="false" />
+        <field id="fieldWidth" type="float" value="1104" />
+        <field id="fieldHeight" type="float" value="96" />
+        <field id="selected" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="TextField.brs" />
+    <children>
+        <Rectangle id="bg" color="0x444444FF" />
+        <Label id="label" font="font:MediumSystemFont" color="0xF2F2F2FF" />
+        <Group id="focusRing" visible="false">
+            <Rectangle id="ringTop" color="0x1AD691FF" />
+            <Rectangle id="ringBottom" color="0x1AD691FF" />
+            <Rectangle id="ringLeft" color="0x1AD691FF" />
+            <Rectangle id="ringRight" color="0x1AD691FF" />
+        </Group>
+    </children>
+</component>

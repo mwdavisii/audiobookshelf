@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LibraryScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="LibraryScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+        <ScreenHeader id="header" translation="[60,60]" headerWidth="1800" showBack="true" />
+        <FocusButton id="booksTab" text="Books" variant="primary"
+                     translation="[1428,78]" buttonWidth="210" buttonHeight="72" />
+        <FocusButton id="seriesTab" text="Series" variant="secondary"
+                     translation="[1650,78]" buttonWidth="210" buttonHeight="72" />
+        <MarkupGrid id="bookGrid" itemComponentName="BookCard"
+                    itemSize="[300,390]" numColumns="5" numRows="3"
+                    itemSpacing="[30,30]" translation="[120,180]"
+                    width="1620" height="840" focusable="true" />
+        <RowList id="seriesList" itemComponentName="SeriesListItem"
+                 rowItemSize="[[1800,132]]" rowItemSpacing="[[0,0]]"
+                 numRows="6" showRowLabel="[false]" focusable="true"
+                 translation="[60,180]" width="1800" height="792" visible="false" />
+        <EmptyState id="empty" translation="[660,390]" visible="false" />
+        <Group id="errorGroup" translation="[120,220]" visible="false">
+            <Label id="errorLabel" font="font:MediumSystemFont" color="0xFF5252FF"
+                   width="1680" height="60" wrap="true" maxLines="2" />
+            <FocusButton id="retryButton" text="Retry" variant="primary"
+                         translation="[0,84]" buttonWidth="240" buttonHeight="72" />
+        </Group>
+        <LoadingOverlay id="loading" visible="false" message="Loading…" />
+    </children>
+</component>

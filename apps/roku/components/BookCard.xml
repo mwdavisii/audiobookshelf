@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="BookCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" />
+        <field id="focused" type="boolean" value="false" />
+        <field id="cardWidth" type="float" value="300" />
+        <field id="cardHeight" type="float" value="390" />
+        <field id="showAuthor" type="boolean" value="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="BookCard.brs" />
+    <children>
+        <Group id="cardGroup">
+            <Rectangle id="focusRing" color="0x1AD691FF" visible="false" />
+            <Rectangle id="posterBack" color="0x333333FF" />
+            <Poster id="cover" loadSync="false" loadDisplayMode="scaleToFit" />
+            <Label id="title" font="font:MediumSystemFont" color="0xF2F2F2FF" />
+            <Label id="author" font="font:SmallSystemFont" color="0xBBBBBBFF" />
+        </Group>
+    </children>
+</component>

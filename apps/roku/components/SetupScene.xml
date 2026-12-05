@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SetupScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="SetupScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+        <Group id="card" translation="[360,225]" width="1200" height="630">
+            <Rectangle id="cardBg" width="1200" height="630" color="0x333333FF" />
+            <Poster id="logo" uri="pkg:/images/icon_headphones.png" translation="[48,48]"
+                    width="48" height="48" loadSync="false" loadDisplayMode="scaleToFit"
+                    blendColor="0x1AD691FF" />
+            <Label id="title" text="Audiobookshelf" font="font:ExtraLargeSystemFont"
+                   color="0xF2F2F2FF" translation="[120,45]" width="1032" height="51"
+                   maxLines="1" wrap="false" />
+            <Label id="serverLabel" text="Server address" font="font:SmallSystemFont"
+                   color="0xBBBBBBFF" translation="[48,150]" width="1104" height="30"
+                   maxLines="1" wrap="false" />
+            <TextField id="addressField" translation="[48,186]" fieldWidth="1104"
+                       fieldHeight="96" placeholder="http://" />
+            <Label id="hint" font="font:SmallSystemFont" color="0xBBBBBBFF"
+                   translation="[48,306]" width="1104" height="60" wrap="true"
+                   maxLines="2"
+                   text="In your server's web app, copy the address from the address bar — for example, http://192.168.1.100:13378." />
+            <Label id="error" font="font:SmallSystemFont" color="0xFF5252FF"
+                   translation="[48,372]" width="1104" height="30" maxLines="1"
+                   wrap="false" visible="false" />
+            <FocusButton id="connectButton" text="Connect" variant="primary"
+                         buttonWidth="300" buttonHeight="96" translation="[852,474]" />
+        </Group>
+    </children>
+</component>

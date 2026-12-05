@@ -1,0 +1,17 @@
+{
+  "name": "audiobookshelf-roku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roku (BrightScript/SceneGraph) client for Audiobookshelf",
+  "scripts": {
+    "build": "bsc",
+    "watch": "bsc --watch",
+    "package": "bsc --create-package --out-file out/audiobookshelf-roku.zip",
+    "lint": "bslint"
+  },
+  "devDependencies": {
+    "brighterscript": "^0.73.8",
+    "@rokucommunity/bslint": "^0.8.47",
+    "roku-deploy": "^3.18.4"
+  }
+}

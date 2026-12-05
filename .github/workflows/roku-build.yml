@@ -1,0 +1,37 @@
+name: Roku client
+
+on:
+  push:
+    paths:
+      - 'apps/roku/**'
+      - '.github/workflows/roku-build.yml'
+  pull_request:
+    paths:
+      - 'apps/roku/**'
+      - '.github/workflows/roku-build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/roku
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/roku/package-lock.json
+      - run: npm ci
+      - name: Compile (BrightScript + SceneGraph)
+        run: npm run build
+      - name: Lint
+        run: npm run lint
+      - name: Package
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audiobookshelf-roku
+          path: apps/roku/out/audiobookshelf-roku.zip
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LoginScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="LoginScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+        <Group id="card" translation="[360,210]" width="1200" height="660">
+            <Rectangle id="cardBg" width="1200" height="660" color="0x333333FF" />
+            <Label id="title" font="font:LargeSystemFont" color="0xF2F2F2FF"
+                   translation="[48,60]" width="1104" height="45" maxLines="1"
+                   wrap="false" />
+            <Label id="usernameLabel" text="Username" font="font:SmallSystemFont"
+                   color="0xBBBBBBFF" translation="[48,165]" width="120" height="30"
+                   maxLines="1" wrap="false" />
+            <TextField id="usernameField" translation="[192,132]" fieldWidth="960"
+                       fieldHeight="96" placeholder="Username" />
+            <Label id="passwordLabel" text="Password" font="font:SmallSystemFont"
+                   color="0xBBBBBBFF" translation="[48,285]" width="120" height="30"
+                   maxLines="1" wrap="false" />
+            <TextField id="passwordField" translation="[192,252]" fieldWidth="960"
+                       fieldHeight="96" placeholder="Password" secure="true" />
+            <Label id="error" font="font:SmallSystemFont" color="0xFF5252FF"
+                   translation="[48,372]" width="1104" height="30" maxLines="1"
+                   wrap="false" visible="false" />
+            <FocusButton id="loginButton" text="Log in" variant="primary"
+                         buttonWidth="300" buttonHeight="96" translation="[852,432]" />
+            <Label id="serverCaption" font="font:SmallSystemFont"
+                   color="0xBBBBBBFF" translation="[48,588]" width="1104"
+                   height="30" maxLines="1" wrap="false" />
+        </Group>
+    </children>
+</component>

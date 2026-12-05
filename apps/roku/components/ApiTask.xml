@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ApiTask" extends="Task">
+    <interface>
+        <field id="url" type="string" value="" />
+        <field id="method" type="string" value="GET" />
+        <field id="headers" type="assocarray" />
+        <field id="body" type="string" value="" />
+        <field id="timeoutMs" type="integer" value="30000" />
+        <field id="response" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="ApiTask.brs" />
+</component>
