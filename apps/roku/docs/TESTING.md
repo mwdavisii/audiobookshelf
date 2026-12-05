@@ -1,11 +1,14 @@
 # Testing the Roku client
 
-There is no Roku emulator in this environment, so verification has two parts:
+Verification has three parts:
 
 1. **Build-time** (runs anywhere): `bsc` parses BrightScript, validates
    SceneGraph XML/component references, and stages a package. `bslint` adds
    static checks.
-2. **On-device** (requires a Roku): sideload the package and run the manual
+2. **Simulator** (brs-desktop, runs on this Linux workstation): deploy and
+   exercise the UI without hardware. Good for screen flow, focus, layout, and
+   BrightScript runtime errors; not a substitute for a device.
+3. **On-device** (requires a Roku): sideload the package and run the manual
    checklist below. Roku's debug console (`telnet <roku-ip> 8085`) shows `print`
    output and runtime errors.
 
@@ -23,6 +26,43 @@ unzip -l out/audiobookshelf-roku.zip | head
 Expected in the package: `manifest`, `source/*.brs`, `components/*.xml/.brs`,
 `assets/*.png`, `images/*.png`. `node_modules`, `docs`, `manifest.json`, and
 `package.json` are not packaged.
+
+## Simulator (brs-desktop)
+
+`apps/roku/.vscode/launch.json` targets the BrightScript Simulator
+(brs-desktop). Start the simulator, open `apps/roku` in VS Code, and run
+**BrightScript: brs-desktop (simulator)** (F5). It packages the app, uploads it
+to the simulator, and attaches the VS Code debug console.
+
+The simulator exposes Roku-compatible services on localhost:
+
+| Service | Port |
+| --- | --- |
+| Web app installer | 8081 |
+| ECP (REST + ECP-2 WebSocket) | 8060 |
+| BrightScript console | 8085 |
+| Debug server | 8080 |
+
+To deploy without VS Code:
+
+```bash
+cd apps/roku
+npm run package
+curl --digest -u rokudev:rokudev \
+  -F 'filefield=@out/audiobookshelf-roku.zip;type=application/zip' \
+  http://127.0.0.1:8081/plugin_install
+curl -d '' http://127.0.0.1:8060/launch/dev
+telnet 127.0.0.1 8085     # print output and runtime errors
+```
+
+The installer password is `rokudev` by default. The installer runs on 8081
+because binding port 80 needs extra privileges on Linux; both the port and the
+password can be changed under Settings → Services in the simulator.
+
+Treat simulator results as a fast smoke test. SceneGraph support is still beta,
+rendering/focus/animation timing and performance differ from hardware, and audio
+playback depends on the host's codecs. Run the manual checklist on a real Roku
+before release.
 
 ## Manual checklist
 

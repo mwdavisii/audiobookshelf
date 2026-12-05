@@ -61,7 +61,7 @@ Sub onFocusChanged()
 End Sub
 
 Sub rebuild()
-    m.itemsGroup.RemoveChildren()
+    m.itemsGroup.RemoveChildrenIndex(m.itemsGroup.GetChildCount(), 0)
     m.itemViews = []
     m.displayItems = []
 

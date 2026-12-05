@@ -112,7 +112,7 @@ Sub onRouteChanged()
     host = m.screenHost
     if host = invalid then return
 
-    host.RemoveChildren()
+    host.RemoveChildrenIndex(host.GetChildCount(), 0)
 
     componentName = RouteToComponent(route)
     if componentName <> "" then
