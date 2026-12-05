@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="HomeScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="HomeScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+
+        <LeftNav id="nav" translation="[0,0]" activeId="home" />
+
+        <Group id="contentGroup" translation="[276,0]" width="1584" height="1080">
+            <Group id="continueSection">
+                <Label id="continueLabel" translation="[0,90]" width="1584" height="42" />
+                <RowList id="continueRow" translation="[0,132]" width="1584" height="260"
+                         numRows="1" itemComponentName="ContinueCard"
+                         rowItemSize="[[480,240]]" rowItemSpacing="[[24,0]]"
+                         rowFocusAnimationStyle="floatingFocus" />
+            </Group>
+
+            <Group id="shelvesGroup" translation="[0,0]" />
+
+            <EmptyState id="emptyState" translation="[492,390]" visible="false" />
+        </Group>
+
+        <Label id="errorLabel" translation="[276,60]" width="1584" height="36" visible="false" />
+
+        <LoadingOverlay id="loading" visible="false" message="Loading…" />
+
+        <Group id="settingsModal" translation="[0,0]" width="1920" height="1080" visible="false">
+            <Rectangle id="settingsScrim" width="1920" height="1080" color="0x000000B8" />
+            <Group id="settingsPanel" translation="[610,330]" width="700" height="420">
+                <Rectangle id="settingsBg" width="700" height="420" color="0x333333FF" />
+                <Label id="settingsTitle" translation="[36,36]" width="628" height="45" />
+                <Label id="settingsServer" translation="[36,132]" width="628" height="36" />
+                <Label id="settingsVersion" translation="[36,180]" width="628" height="36" />
+                <FocusButton id="settingsClose" translation="[230,288]" text="Close"
+                             variant="secondary" buttonWidth="240" buttonHeight="96" />
+            </Group>
+        </Group>
+    </children>
+</component>

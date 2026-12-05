@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ScreenHeader" extends="Group">
+    <interface>
+        <field id="title" type="string" value="" />
+        <field id="showBack" type="boolean" value="true" />
+        <field id="backFocused" type="boolean" value="false" />
+        <field id="headerWidth" type="float" value="1800" />
+        <field id="backPressed" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="ScreenHeader.brs" />
+    <children>
+        <Group id="backRing" visible="false">
+            <Rectangle id="ringTop" color="0x1AD691FF" />
+            <Rectangle id="ringBottom" color="0x1AD691FF" />
+            <Rectangle id="ringLeft" color="0x1AD691FF" />
+            <Rectangle id="ringRight" color="0x1AD691FF" />
+        </Group>
+        <Poster id="backIcon" uri="pkg:/images/icon_chevron_left.png" blendColor="0xF2F2F2FF"
+                loadSync="false" loadDisplayMode="scaleToFit" />
+        <Label id="title" font="font:ExtraLargeSystemFont" color="0xF2F2F2FF" />
+        <Rectangle id="hairline" color="0x444444FF" />
+    </children>
+</component>

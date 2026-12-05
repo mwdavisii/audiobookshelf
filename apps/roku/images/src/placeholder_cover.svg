@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect x="0" y="0" width="300" height="300" fill="#333333" />
+  <g opacity="0.5">
+    <path d="M150 86 C130 71 99 65 70 70 V225 C99 220 130 226 150 241 C170 226 201 220 230 225 V70 C201 65 170 71 150 86 Z"
+          fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M150 86 V241" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ContinueCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" />
+        <field id="focused" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="ContinueCard.brs" />
+    <children>
+        <Group id="cardGroup">
+            <Rectangle id="focusRing" color="0x1AD691FF" visible="false" />
+            <Rectangle id="surface" color="0x333333FF" />
+            <Rectangle id="coverBack" color="0x333333FF" />
+            <Poster id="cover" loadSync="false" loadDisplayMode="scaleToFit" />
+            <Group id="right">
+                <Label id="title" font="font:MediumSystemFont" color="0xF2F2F2FF" />
+                <Label id="author" font="font:SmallSystemFont" color="0xBBBBBBFF" />
+                <Rectangle id="track" color="0x444444FF" />
+                <Rectangle id="fill" color="0x1AD691FF" />
+                <Label id="subtitle" font="font:SmallSystemFont" color="0xBBBBBBFF" />
+            </Group>
+        </Group>
+    </children>
+</component>

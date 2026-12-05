@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProgressBar" extends="Group">
+    <interface>
+        <field id="progress" type="float" value="0" />
+        <field id="barWidth" type="float" value="400" />
+        <field id="barHeight" type="float" value="6" />
+        <field id="showHandle" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="ProgressBar.brs" />
+    <children>
+        <Rectangle id="track" color="0x444444FF" />
+        <Rectangle id="fill" color="0x1AD691FF" />
+        <Poster id="handle" uri="pkg:/images/rounded_8.png" blendColor="0x1AD691FF"
+                loadSync="false" loadDisplayMode="scaleToFit" visible="false" />
+    </children>
+</component>

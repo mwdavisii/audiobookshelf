@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PlayerScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="PlayerScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+
+        <Poster id="backdrop" width="1920" height="1080" opacity="0.18"
+                loadDisplayMode="scaleToZoom" loadSync="false" />
+        <Rectangle id="scrim" width="1920" height="1080" color="0x000000B8" />
+        <Poster id="gradient" uri="pkg:/images/grad_vert.png" width="1920" height="540"
+                blendColor="0x000000FF" loadDisplayMode="scaleToFill" loadSync="false" />
+
+        <Group id="contentGroup" visible="false">
+            <Poster id="cover" translation="[180,330]" width="420" height="420"
+                    loadDisplayMode="scaleToFit" loadSync="false" />
+
+            <Label id="title" translation="[660,270]" width="1140" height="60"
+                   font="font:ExtraLargeSystemFont" color="0xF2F2F2FF"
+                   maxLines="1" wrap="false" vertAlign="center" />
+            <Label id="author" translation="[660,400]" width="1140" height="36"
+                   font="font:MediumSystemFont" color="0xBBBBBBFF"
+                   maxLines="1" wrap="false" />
+            <Label id="chapter" translation="[660,450]" width="1140" height="32"
+                   font="font:MediumSystemFont" color="0x1AD691FF"
+                   maxLines="1" wrap="false" />
+            <Label id="series" translation="[660,490]" width="1140" height="30"
+                   font="font:SmallSystemFont" color="0xBBBBBBFF"
+                   maxLines="1" wrap="false" visible="false" />
+
+            <ProgressBar id="progressBar" translation="[660,540]"
+                         progress="0" barWidth="1170" barHeight="6" showHandle="true" />
+            <Label id="elapsed" translation="[660,566]" width="300" height="32"
+                   font="font:MediumSystemFont" color="0xBBBBBBFF"
+                   maxLines="1" wrap="false" />
+            <Label id="remaining" translation="[1530,566]" width="300" height="32"
+                   font="font:MediumSystemFont" color="0xBBBBBBFF"
+                   horizAlign="right" maxLines="1" wrap="false" />
+
+            <Label id="buffering" translation="[660,600]" width="1170" height="32"
+                   text="Buffering…" font="font:MediumSystemFont" color="0xBBBBBBFF"
+                   maxLines="1" wrap="false" visible="false" />
+
+            <Group id="controlsGroup" translation="[660,660]">
+                <FocusButton id="rewindButton" translation="[0,0]"
+                             variant="secondary" buttonWidth="96" buttonHeight="96"
+                             iconUri="pkg:/images/icon_rewind30_60.png" iconSize="48" />
+                <FocusButton id="prevButton" translation="[132,0]"
+                             variant="secondary" buttonWidth="96" buttonHeight="96"
+                             iconUri="pkg:/images/icon_prev_60.png" iconSize="48" />
+                <FocusButton id="playPauseButton" translation="[264,-12]"
+                             variant="primary" buttonWidth="120" buttonHeight="120"
+                             iconUri="pkg:/images/icon_play_60.png" iconSize="64" />
+                <FocusButton id="nextButton" translation="[420,0]"
+                             variant="secondary" buttonWidth="96" buttonHeight="96"
+                             iconUri="pkg:/images/icon_next_60.png" iconSize="48" />
+                <FocusButton id="forwardButton" translation="[552,0]"
+                             variant="secondary" buttonWidth="96" buttonHeight="96"
+                             iconUri="pkg:/images/icon_forward30_60.png" iconSize="48" />
+            </Group>
+
+            <Label id="caption" translation="[660,780]" width="1170" height="30"
+                   font="font:SmallSystemFont" color="0xBBBBBBFF"
+                   maxLines="1" wrap="false" visible="false" />
+        </Group>
+
+        <Label id="errorLabel" translation="[660,828]" width="1170" height="64"
+               font="font:MediumSystemFont" color="0xFF5252FF"
+               maxLines="2" wrap="true" visible="false" />
+
+        <LoadingOverlay id="loading" visible="false" message="Loading…" />
+        <Audio id="audio" />
+        <Timer id="progressTimer" duration="15" repeat="true" />
+    </children>
+</component>

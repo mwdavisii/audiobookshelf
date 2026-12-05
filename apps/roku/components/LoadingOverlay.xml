@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LoadingOverlay" extends="Group">
+    <interface>
+        <field id="message" type="string" value="Loading…" />
+        <field id="overlayWidth" type="float" value="1920" />
+        <field id="overlayHeight" type="float" value="1080" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="LoadingOverlay.brs" />
+    <children>
+        <Rectangle id="scrim" color="0x000000B8" />
+        <Poster id="spinner" uri="pkg:/images/spinner_arc.png" blendColor="0xBBBBBBFF"
+                loadSync="false" loadDisplayMode="scaleToFit" width="48" height="48" />
+        <Label id="message" font="font:MediumSystemFont" color="0xBBBBBBFF"
+               horizAlign="center" />
+    </children>
+</component>

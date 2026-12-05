@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="BookDetailScene" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Session.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Api.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Navigation.brs" />
+    <script type="text/brightscript" uri="pkg:/source/Format.brs" />
+    <script type="text/brightscript" uri="BookDetailScene.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x232323FF" />
+        <ScreenHeader id="header" translation="[60,60]" headerWidth="1800" showBack="true" />
+        <Rectangle id="coverBack" translation="[60,180]" width="480" height="480" color="0x333333FF" />
+        <Poster id="cover" translation="[60,180]" width="480" height="480"
+                loadSync="false" loadDisplayMode="scaleToFit" />
+        <Label id="title" font="font:ExtraLargeSystemFont" color="0xF2F2F2FF" />
+        <Label id="author" font="font:MediumSystemFont" color="0xF2F2F2FF" />
+        <Label id="meta" font="font:MediumSystemFont" color="0xBBBBBBFF" />
+        <Label id="description" font="font:MediumSystemFont" color="0xBBBBBBFF" />
+        <Label id="progressLabel" font="font:SmallSystemFont" color="0xBBBBBBFF" />
+        <FocusButton id="resumeButton" text="Play" variant="primary"
+                     buttonWidth="560" buttonHeight="96" />
+        <FocusButton id="startOverButton" text="Start over" variant="secondary"
+                     buttonWidth="480" buttonHeight="96" visible="false" />
+        <Label id="errorLabel" font="font:MediumSystemFont" color="0xFF5252FF" />
+        <FocusButton id="retryButton" text="Retry" variant="primary"
+                     buttonWidth="240" buttonHeight="72" visible="false" />
+        <LoadingOverlay id="loading" visible="false" message="Loading…" />
+    </children>
+</component>

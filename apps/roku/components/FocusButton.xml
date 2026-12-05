@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FocusButton" extends="Group">
+    <interface>
+        <field id="text" type="string" value="" />
+        <field id="variant" type="string" value="primary" />
+        <field id="focused" type="boolean" value="false" />
+        <field id="disabled" type="boolean" value="false" />
+        <field id="buttonWidth" type="float" value="240" />
+        <field id="buttonHeight" type="float" value="96" />
+        <field id="iconUri" type="string" value="" />
+        <field id="iconSize" type="float" value="36" />
+        <field id="selected" type="boolean" value="false" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Theme.brs" />
+    <script type="text/brightscript" uri="FocusButton.brs" />
+    <children>
+        <Group id="buttonGroup">
+            <Group id="focusRing" visible="false">
+                <Rectangle id="ringTop" color="0x1AD691FF" />
+                <Rectangle id="ringBottom" color="0x1AD691FF" />
+                <Rectangle id="ringLeft" color="0x1AD691FF" />
+                <Rectangle id="ringRight" color="0x1AD691FF" />
+            </Group>
+            <Rectangle id="bg" color="0x1AD691FF" />
+            <Poster id="icon" loadSync="false" loadDisplayMode="scaleToFit" visible="false" />
+            <Label id="label" font="font:MediumSystemFont" color="0x0D2119FF" />
+            <Rectangle id="underline" color="0x1AD691FF" visible="false" />
+        </Group>
+    </children>
+</component>
